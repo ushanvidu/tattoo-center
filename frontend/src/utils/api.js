@@ -54,7 +54,57 @@ export async function authChangePassword(payload) {
 
 // ─── File Upload ─────────────────────────────────────────────────────────────
 
+// Images are NOT sent to the server's /uploads folder: Render's disk is wiped on
+// every restart/redeploy, which silently broke every image uploaded that way.
+// Instead the image is downscaled in the browser and returned as a data URI,
+// which is stored inside the product/category record in MongoDB (the same
+// format the rest of the catalogue already uses), so it can't be lost.
+const IMG_MAX_SIDE = 1400;
+
+function readAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(new Error('Could not read the file.'));
+    fr.readAsDataURL(file);
+  });
+}
+
+async function imageToDataURL(file) {
+  const original = await readAsDataURL(file);
+  // SVG is already small and GIFs may be animated — keep them as they are.
+  if (/^image\/(svg\+xml|gif)$/.test(file.type)) return original;
+
+  const img = await new Promise((resolve, reject) => {
+    const im = new Image();
+    im.onload = () => resolve(im);
+    im.onerror = () => reject(new Error('That file is not a readable image.'));
+    im.src = original;
+  });
+  const sc = Math.min(1, IMG_MAX_SIDE / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement('canvas');
+  c.width = Math.round(img.naturalWidth * sc);
+  c.height = Math.round(img.naturalHeight * sc);
+  const ctx = c.getContext('2d');
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+
+  // WebP keeps transparency and is small; browsers that can't encode it
+  // (older Safari) hand back PNG, so fall back to JPEG on white instead.
+  let out = c.toDataURL('image/webp', 0.85);
+  if (!out.startsWith('data:image/webp')) {
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    out = c.toDataURL('image/jpeg', 0.85);
+  }
+  // Never make a small file bigger than it was.
+  return out.length < original.length ? out : original;
+}
+
 export async function uploadFile(file) {
+  if (file.type.startsWith('image/')) {
+    const url = await imageToDataURL(file);
+    return { url, filename: file.name, type: 'image', size: url.length };
+  }
   const form = new FormData();
   form.append('file', file);
   const { data } = await adminHttp.post('/upload', form, {

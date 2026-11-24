@@ -102,7 +102,7 @@ export default function SearchBar({ onNavigate, autoFocus }) {
                   onClick={() => goToProduct(p)}
                 >
                   <span className="search-item-thumb">
-                    {p.thumbnail ? <img src={p.thumbnail} alt="" /> : <Icons.grid style={{ width: 16, height: 16, opacity: .4 }} />}
+                    {p.thumbnail ? <img src={p.thumbnail} alt="" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} /> : <Icons.grid style={{ width: 16, height: 16, opacity: .4 }} />}
                   </span>
                   <span className="search-item-info">
                     <span className="search-item-name">{p.name}</span>

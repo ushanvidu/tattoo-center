@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../../context/StoreContext';
 import { fmt, waLink, SHOW_PRICES } from '../../data/data';
@@ -6,10 +7,13 @@ import Icons from './Icons';
 import Stars from './Stars';
 
 function ProductMedia({ product, style }) {
-  if (product.thumbnail) {
+  // A photo whose file is gone (e.g. lost from the server's disk) shows the
+  // placeholder art instead of a broken-image icon.
+  const [failedSrc, setFailedSrc] = useState(null);
+  if (product.thumbnail && failedSrc !== product.thumbnail) {
     return (
       <div className="pmedia" style={style}>
-        <img src={product.thumbnail} alt={product.name} />
+        <img src={product.thumbnail} alt={product.name} onError={() => setFailedSrc(product.thumbnail)} />
       </div>
     );
   }

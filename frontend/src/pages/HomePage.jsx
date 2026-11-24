@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS, CATEGORIES, FEATURED_CATS, TONE, waLink, fmt } from '../data/data';
+import { CATEGORIES, FEATURED_CATS, TONE, waLink, fmt } from '../data/data';
 import { fetchProducts, fetchCategories } from '../utils/api';
 import Reveal from '../components/shared/Reveal';
 import Stars from '../components/shared/Stars';
@@ -116,6 +116,7 @@ function TrustStrip() {
 /* ── Category Grid ── */
 function CategoryGrid({ products, categories }) {
   const cats = FEATURED_CATS.map(id => categories.find(c => c.id === id) || CATEGORIES.find(c => c.id === id));
+  const [badCovers, setBadCovers] = useState([]); // cover images that failed to load
   return (
     <section className="section" style={{ background: 'var(--bg-1)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
       <div className="wrap">
@@ -125,12 +126,12 @@ function CategoryGrid({ products, categories }) {
         </Reveal>
         <div className="cat-grid">
           {cats.map((c, i) => {
-            const count = products.filter(p => p.cat === c.id).length;
+            const count = products ? products.filter(p => p.cat === c.id).length : null;
             return (
               <Reveal key={c.id} delay={i * 60} as={Link} to={`/shop/${c.id}`} className="cat-tile" style={{ textDecoration: 'none', display: 'block' }}>
-                {c.imageUrl ? (
+                {c.imageUrl && !badCovers.includes(c.imageUrl) ? (
                   <>
-                    <img src={c.imageUrl} alt={c.short} className="cat-cover-img" />
+                    <img src={c.imageUrl} alt={c.short} className="cat-cover-img" onError={() => setBadCovers(b => [...b, c.imageUrl])} />
                     <div className="cat-cover-fade" />
                   </>
                 ) : (
@@ -144,7 +145,7 @@ function CategoryGrid({ products, categories }) {
                   </div>
                   <div>
                     <div className="h3" style={{ fontSize: 21 }}>{c.short}</div>
-                    <div className="text-dim mono" style={{ fontSize: 11, letterSpacing: '.1em', marginTop: 6 }}>{count} PRODUCTS · {c.subs.length} TYPES</div>
+                    <div className="text-dim mono" style={{ fontSize: 11, letterSpacing: '.1em', marginTop: 6 }}>{count === null ? '' : `${count} PRODUCTS · `}{c.subs.length} TYPES</div>
                   </div>
                 </div>
               </Reveal>
@@ -197,8 +198,9 @@ function Workflow() {
 /* ── Best Sellers ── */
 function BestSellers({ products }) {
   const s = useStore();
-  const tagged = products.filter(p => (p.tags || []).length);
-  const best = (tagged.length ? tagged : products).slice(0, 8);
+  const list = products || [];
+  const tagged = list.filter(p => (p.tags || []).length);
+  const best = (tagged.length ? tagged : list).slice(0, 8);
   return (
     <section className="section" style={{ background: 'var(--bg-1)', borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
       <div className="wrap">
@@ -209,7 +211,9 @@ function BestSellers({ products }) {
       </div>
       <div className="wrap">
         <div className="rail">
-          {best.map(p => <ProductCard key={p.id || p._id} product={p} onPreview={s.openPreview} />)}
+          {products === null
+            ? [...Array(4)].map((_, i) => <div key={i} className="card" style={{ height: 340, background: 'var(--card-2)', opacity: .6 }} />)
+            : best.map(p => <ProductCard key={p.id || p._id} product={p} onPreview={s.openPreview} />)}
         </div>
       </div>
     </section>
@@ -374,7 +378,7 @@ function FinalCTA() {
 
 /* ── HomePage ── */
 export default function HomePage() {
-  const [products, setProducts] = useState(PRODUCTS);
+  const [products, setProducts] = useState(null); // null = still loading
   const [categories, setCategories] = useState(CATEGORIES);
   useEffect(() => { fetchProducts().then(setProducts).catch(() => {}); }, []);
   useEffect(() => { fetchCategories().then(setCategories).catch(() => {}); }, []);

@@ -104,7 +104,7 @@ function UploadBtn({ onUploaded, accept = 'image/*', label = 'Upload File', styl
       const result = await uploadFile(file);
       onUploaded(result.url);
     } catch (ex) {
-      setErr(ex?.response?.data?.error || 'Upload failed');
+      setErr(ex?.response?.data?.error || ex?.message || 'Upload failed');
     } finally {
       setUploading(false);
       e.target.value = '';

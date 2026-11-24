@@ -12,8 +12,10 @@ export default function ProductPage() {
   const { id }     = useParams();
   const s          = useStore();
   const navigate   = useNavigate();
-  const [products, setProducts] = useState(PRODUCTS);
+  const [products, setProducts] = useState([]);
   const [detail,   setDetail]   = useState(null);
+  const [detailDone, setDetailDone] = useState(false);
+  const [badImgs,  setBadImgs]  = useState([]); // gallery images that failed to load
   const [qty,      setQty]      = useState(1);
   const [imgIdx,   setImgIdx]   = useState(0);
 
@@ -21,11 +23,18 @@ export default function ProductPage() {
 
   useEffect(() => {
     fetchProducts().then(setProducts).catch(() => {});
-    fetchProduct(id).then(setDetail).catch(() => {});
+    setDetailDone(false);
+    fetchProduct(id).then(setDetail).catch(() => {}).finally(() => setDetailDone(true));
     setQty(1); setImgIdx(0); window.scrollTo({ top: 0, behavior: 'auto' });
   }, [id]);
 
-  const product = (detail && matchId(detail) ? detail : null) || products.find(matchId) || PRODUCTS.find(matchId);
+  const product = (detail && matchId(detail) ? detail : null) || products.find(matchId) || (detailDone ? PRODUCTS.find(matchId) : null);
+  // Don't flash "not found" (or demo data) while the real product is still loading.
+  if (!product && !detailDone) return (
+    <div className="wrap section col ac jc" style={{ gap: 16, textAlign: 'center', paddingTop: 'calc(var(--nav-h) + 60px)', minHeight: '60vh' }}>
+      <p className="mono text-dim" style={{ letterSpacing: '.12em', fontSize: 12 }}>LOADING PRODUCT…</p>
+    </div>
+  );
   if (!product) return (
     <div className="wrap section col ac jc" style={{ gap: 16, textAlign: 'center', paddingTop: 'calc(var(--nav-h) + 60px)' }}>
       <h2 className="h2">Product not found</h2>
@@ -40,7 +49,8 @@ export default function ProductPage() {
   const hasSpecs = Object.keys(specs).length > 0;
   const isWished = s.wishlist.includes(productId);
 
-  const images = product.images && product.images.length ? product.images : [];
+  const images = (product.images || []).filter(src => !badImgs.includes(src));
+  const dropImg = (src) => setBadImgs(b => (b.includes(src) ? b : [...b, src]));
 
   const waMsg = SHOW_PRICES
     ? `Hi Tattoo Center, I would like to order:\n• ${product.name} — ${fmt(product.price)}\nPlease confirm availability.`
@@ -68,7 +78,7 @@ export default function ProductPage() {
           <div>
             {images.length ? (
               <div style={{ borderRadius: 'var(--r-lg)', aspectRatio: '1/1', overflow: 'hidden', border: '1px solid var(--line-2)' }}>
-                <img src={images[imgIdx] || images[0]} alt={product.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={images[imgIdx] || images[0]} alt={product.name} onError={() => dropImg(images[imgIdx] || images[0])} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
             ) : (
               <div
@@ -85,7 +95,7 @@ export default function ProductPage() {
               <div className="flex gap8" style={{ marginTop: 12 }}>
                 {images.map((src, i) => (
                   <div key={i} onClick={() => setImgIdx(i)} style={{ flex: '0 0 80px', height: 80, borderRadius: 10, overflow: 'hidden', border: `1px solid ${imgIdx === i ? 'var(--acc)' : 'var(--line)'}`, cursor: 'pointer' }}>
-                    <img src={src} alt={`${product.name} ${i + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                    <img src={src} alt={`${product.name} ${i + 1}`} onError={() => dropImg(src)} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                   </div>
                 ))}
               </div>

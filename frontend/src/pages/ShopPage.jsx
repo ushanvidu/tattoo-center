@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { PRODUCTS, CATEGORIES, fmt, SHOW_PRICES } from '../data/data';
+import { CATEGORIES, fmt, SHOW_PRICES } from '../data/data';
 import { fetchProducts, fetchBrands } from '../utils/api';
 import { searchProducts } from '../utils/search';
 import ProductCard from '../components/shared/ProductCard';
@@ -27,7 +27,11 @@ export default function ShopPage() {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const initCat  = location.state?.cat;
-  const [products, setProducts] = useState(PRODUCTS);
+  // null = still loading. Starting from the demo list made the placeholder
+  // products show for several seconds before the real catalogue arrived.
+  const [loaded,  setProducts] = useState(null);
+  const loading  = loaded === null;
+  const products = loaded || [];
   const [cats,    setCats]    = useState(initCat ? [initCat] : []);
   const [brands,  setBrands]  = useState([]);      // selected in the filter
   const [allBrands, setAllBrands] = useState([]); // available in the catalogue
@@ -165,7 +169,7 @@ export default function ShopPage() {
               <div className="flex ac gap12">
                 <button className="btn btn-solid btn-sm mob-filter-btn" onClick={() => setOpenF(v => !v)}><Icons.filter /> Filters</button>
                 <span className="text-dim mono" style={{ fontSize: 12 }}>
-                  {filtered.length} PRODUCTS{search.trim() ? ` FOR "${search.trim().toUpperCase()}"` : ''}
+                  {loading ? 'LOADING PRODUCTS…' : `${filtered.length} PRODUCTS`}{search.trim() ? ` FOR "${search.trim().toUpperCase()}"` : ''}
                 </span>
               </div>
               <div className="flex ac gap8">
@@ -189,7 +193,9 @@ export default function ShopPage() {
               </div>
             )}
 
-            {filtered.length ? (
+            {loading ? (
+              <div className="pgrid">{[...Array(6)].map((_, i) => <div key={i} className="card" style={{ height: 340, background: 'var(--card-2)', opacity: .6 }} />)}</div>
+            ) : filtered.length ? (
               <div className="pgrid">
                 {filtered.map(p => <ProductCard key={p.id || p._id} product={p} onPreview={s.openPreview} />)}
               </div>
@@ -201,12 +207,12 @@ export default function ShopPage() {
               </div>
             )}
 
-            <div style={{ marginTop: 60 }}>
+            {!loading && <div style={{ marginTop: 60 }}>
               <div className="flex jb ac" style={{ marginBottom: 18 }}><h3 className="h2" style={{ fontSize: 24 }}>New Arrivals</h3></div>
               <div className="rail">
                 {newArrivals.map(p => <ProductCard key={'n' + (p.id || p._id)} product={p} onPreview={s.openPreview} />)}
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       </section>
