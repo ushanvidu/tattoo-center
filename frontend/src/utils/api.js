@@ -115,10 +115,27 @@ export async function uploadFile(file) {
 
 // ─── Public ──────────────────────────────────────────────────────────────────
 
+// The shop uses plain hyphens everywhere. Catalogue text is typed in the admin
+// panel and may contain em dashes, so swap them when it is loaded for display.
+// Left alone: ids and links, embedded images, and `brand` (the shop filter and
+// the admin rename tool match brand names exactly).
+const EM_DASH = /\u2014/g;
+const RAW_FIELDS = new Set(['_id', 'id', 'brand', 'thumbnail', 'images', 'imageUrl', 'videoUrl', 'link']);
+
+export function plainDashes(value) {
+  if (typeof value === 'string') return value.replace(EM_DASH, '-');
+  if (Array.isArray(value)) return value.map(plainDashes);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) =>
+      RAW_FIELDS.has(k) ? [k, v] : [k.replace(EM_DASH, '-'), plainDashes(v)]));
+  }
+  return value;
+}
+
 export async function fetchProducts(params = {}) {
   try {
     const { data } = await http.get('/products', { params });
-    return data;
+    return plainDashes(data);
   } catch {
     return applyFilters(PRODUCTS, params);
   }
@@ -129,7 +146,7 @@ export async function fetchProducts(params = {}) {
 export async function fetchProduct(id) {
   try {
     const { data } = await http.get(`/products/${id}`);
-    return data;
+    return plainDashes(data);
   } catch {
     return PRODUCTS.find(p => p.id === id) || null;
   }
@@ -138,7 +155,7 @@ export async function fetchProduct(id) {
 export async function fetchCategories() {
   try {
     const { data } = await http.get('/categories');
-    return data;
+    return plainDashes(data);
   } catch {
     return CATEGORIES;
   }
@@ -170,7 +187,7 @@ export async function getPayhereHash(orderId, currency = 'LKR') {
 
 export async function fetchPublicQuestions() {
   const { data } = await http.get('/questions');
-  return data;
+  return plainDashes(data);
 }
 
 export async function submitQuestion(payload) {
@@ -232,7 +249,7 @@ export async function adminDeleteProduct(id) {
 export async function fetchAnnouncements() {
   try {
     const { data } = await http.get('/announcements');
-    return data;
+    return plainDashes(data);
   } catch {
     return [];
   }

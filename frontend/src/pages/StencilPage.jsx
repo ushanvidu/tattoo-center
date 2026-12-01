@@ -289,7 +289,7 @@ export function StencilTool({ compact = false }) {
         >
           <div className="ring"><Icons.upload /></div>
           <div style={{ fontFamily: 'var(--f-disp)', fontWeight: 600, textTransform: 'uppercase', fontSize: 15 }}>Drop your design</div>
-          <div className="text-dim" style={{ fontSize: 12, marginTop: 4 }}>PNG · JPG · SVG — or click to browse</div>
+          <div className="text-dim" style={{ fontSize: 12, marginTop: 4 }}>PNG · JPG · SVG - or click to browse</div>
           <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => onFile(e.target.files[0])} />
         </div>
 
@@ -361,7 +361,7 @@ export function StencilSection({ compact = false }) {
         <Reveal className="section-head" style={{ alignItems: 'center', textAlign: 'center' }}>
           <span className="eyebrow">Signature Tool · Live in-browser</span>
           <h2 className="h1">Preview Your Stencil<br />Before You Print</h2>
-          <p className="lede" style={{ marginInline: 'auto' }}>Upload any tattoo design and watch it convert to a print-ready stencil in real time — adjust darkness, line weight and mirror, then preview it placed on the body.</p>
+          <p className="lede" style={{ marginInline: 'auto' }}>Upload any tattoo design and watch it convert to a print-ready stencil in real time - adjust darkness, line weight and mirror, then preview it placed on the body.</p>
         </Reveal>
         <Reveal>
           <StencilTool compact={compact} />

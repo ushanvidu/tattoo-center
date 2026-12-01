@@ -71,7 +71,7 @@ function Hero() {
             </div>
             <h1 className="h-mega">Everything<br />Your Studio<br /><span className="text-acc">Needs.</span></h1>
             <p className="lede" style={{ marginTop: 22 }}>
-              Sri Lanka's tattoo supply partner — machines, cartridges, inks, stencil
+              Sri Lanka's tattoo supply partner - machines, cartridges, inks, stencil
               supplies, numbing and aftercare from the brands professionals trust.
             </p>
             <div className="flex gap12 wrap-flex" style={{ marginTop: 30 }}>
@@ -160,7 +160,7 @@ function CategoryGrid({ products, categories }) {
 /* ── Workflow ── */
 function Workflow() {
   const steps = [
-    ['upload','Upload Design','Drop your artwork into our preview tool — PNG, JPG or SVG.'],
+    ['upload','Upload Design','Drop your artwork into our preview tool - PNG, JPG or SVG.'],
     ['printer','Print Stencil','Wireless thermal printing gives a crisp transfer in 8 seconds.'],
     ['needle','Apply Tattoo','Smudge-proof lines that hold all session long.'],
   ];
@@ -233,7 +233,7 @@ function TestingLab() {
         <Reveal className="section-head">
           <span className="eyebrow">Products testing lab</span>
           <h2 className="h1">Tested by Professional<br />Artists Before You Buy</h2>
-          <p className="lede">Real scratch-testing, slow-motion machine analysis and ink-spread comparisons — we only stock gear that passes our bench.</p>
+          <p className="lede">Real scratch-testing, slow-motion machine analysis and ink-spread comparisons - we only stock gear that passes our bench.</p>
         </Reveal>
         <div className="lab-grid">
           {tests.map(([ic, t, d, metric, val], i) => {
@@ -277,7 +277,7 @@ function LiveDemoCall() {
           <Reveal>
             <span className="eyebrow">Live demo video call</span>
             <h2 className="h1" style={{ margin: '14px 0 16px' }}>See Equipment Live<br />Before You Buy</h2>
-            <p className="lede">Jump on a real-time WhatsApp video call and watch our team run the exact machine, needle or printer you're considering — or book a slot to test it in studio.</p>
+            <p className="lede">Jump on a real-time WhatsApp video call and watch our team run the exact machine, needle or printer you're considering - or book a slot to test it in studio.</p>
             <div className="flex gap12 wrap-flex" style={{ marginTop: 26 }}>
               <a className="btn btn-wa btn-lg" href={waLink('Hi Tattoo Center, I want a live WhatsApp video demo.')} target="_blank" rel="noreferrer">
                 <Icons.wa /> Start WhatsApp Video Demo
@@ -329,7 +329,7 @@ function Testimonials() {
   const qs = [
     ['Maya R.','Rotary artist','The Volt rotary runs whisper-quiet and the stencils from the M1 printer hold all session. Game changer for my studio.'],
     ['Dilan P.','Studio owner','Being able to do a WhatsApp demo before buying meant zero guesswork. Equipment arrived exactly as shown.'],
-    ['Aisha K.','Fine-line artist','The stencil preview tool saves me re-prints — I check darkness and placement before anything touches paper.'],
+    ['Aisha K.','Fine-line artist','The stencil preview tool saves me re-prints - I check darkness and placement before anything touches paper.'],
   ];
   return (
     <section className="section">

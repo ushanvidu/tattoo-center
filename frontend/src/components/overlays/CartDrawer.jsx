@@ -10,7 +10,7 @@ export default function CartDrawer() {
 
   const waText = () =>
     'Hi Tattoo Center, I would like to order:%0A' +
-    s.cart.map(i => SHOW_PRICES ? `• ${i.name} ×${i.qty} — ${fmt(i.price * i.qty)}` : `• ${i.name} ×${i.qty}`).join('%0A') +
+    s.cart.map(i => SHOW_PRICES ? `• ${i.name} ×${i.qty} - ${fmt(i.price * i.qty)}` : `• ${i.name} ×${i.qty}`).join('%0A') +
     (SHOW_PRICES ? `%0A%0ATotal: ${fmt(s.cartTotal)}` : '%0A%0APlease share the total price.');
 
   return (

@@ -14,7 +14,7 @@ const VALUES = [
   { icon: <Icons.shield />, title: 'Artist-Tested Quality', body: 'Every product is scratch-tested by our team of professional tattoo artists before being listed on the site.' },
   { icon: <Icons.eye />,    title: 'See Before You Buy',   body: 'We introduced live demo bookings because we believe in full transparency. No surprises after purchase.' },
   { icon: <Icons.truck />,  title: 'Reliable Delivery',   body: 'Island-wide delivery with tracking. International orders via DHL. Equipment arrives safely packed.' },
-  { icon: <Icons.bolt />,   title: 'Premium Partners',    body: 'We partner with leading global brands — Cheyenne, Bishop, FK Irons, Eternal — to bring you the best.' },
+  { icon: <Icons.bolt />,   title: 'Premium Partners',    body: 'We partner with leading global brands - Cheyenne, Bishop, FK Irons, Eternal - to bring you the best.' },
 ];
 
 export default function AboutPage() {

@@ -17,13 +17,13 @@ const products = [
 
   P({ name:'Obsidian Lining Black 4oz',        cat:'inks',        sub:'Black Inks',         price:28,                                rating:4.9, reviews:420, highlight:'Dense outline black, smooth flow',                 tags:['bestseller','artist'] }),
   P({ name:'Spectra 12-Color Set',             cat:'inks',        sub:'Ink Sets',           price:139, old:165, skill:'Professional', rating:4.8, reviews:188, highlight:'Vivid, vegan, high-saturation pigments',          tags:['new'] }),
-  P({ name:'Prism Color — Electric Blue 1oz',  cat:'inks',        sub:'Color Inks',         price:16,                                rating:4.6, reviews:73,  highlight:'Bright, stable, heals true' }),
+  P({ name:'Prism Color - Electric Blue 1oz',  cat:'inks',        sub:'Color Inks',         price:16,                                rating:4.6, reviews:73,  highlight:'Bright, stable, heals true' }),
 
   P({ name:'Volt Rotary Pen',                  cat:'machines',    sub:'Rotary Machines',    price:179, old:210, skill:'Professional', rating:4.9, reviews:266, highlight:'Brushless motor, whisper-quiet, 3.5mm stroke',     tags:['bestseller','artist'] }),
   P({ name:'NomadX Wireless Machine',          cat:'machines',    sub:'Wireless Machines',  price:245,          skill:'Professional', rating:4.8, reviews:198, highlight:'Dual battery, 8-hr runtime, OLED voltage',         tags:['new','artist'] }),
   P({ name:'RCA Cord + Grip Bundle',           cat:'machines',    sub:'Machine Accessories',price:32,                                rating:4.5, reviews:64,  highlight:'Tangle-free cord and 25mm alloy grip' }),
 
-  P({ name:'EdgePro Cartridges — 3RL ×20',     cat:'needles',     sub:'Cartridge Needles',  price:24,                                rating:4.8, reviews:233, highlight:'Membrane safety, ultra-sharp taper',               tags:['bestseller'] }),
+  P({ name:'EdgePro Cartridges - 3RL ×20',     cat:'needles',     sub:'Cartridge Needles',  price:24,                                rating:4.8, reviews:233, highlight:'Membrane safety, ultra-sharp taper',               tags:['bestseller'] }),
   P({ name:'Heritage Traditional 9RM',         cat:'needles',     sub:'Traditional Needles',price:14,                                rating:4.6, reviews:51,  highlight:'Hand-soldered, consistent grouping' }),
   P({ name:'Studio Needle Pack ×50 Mixed',     cat:'needles',     sub:'Needle Packs',       price:59,           skill:'Beginner',    rating:4.7, reviews:120, highlight:'Liners, shaders & magnums starter mix' }),
 

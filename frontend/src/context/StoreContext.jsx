@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { plainDashes } from '../utils/api';
 
 export const StoreContext = createContext(null);
 export const useStore = () => useContext(StoreContext);
@@ -13,7 +14,7 @@ const ROUTE_MAP = {
 export function StoreProvider({ children }) {
   const navigate = useNavigate();
 
-  const [cart,     setCart]     = useState(() => { try { return JSON.parse(localStorage.getItem('tc_cart')) || []; } catch { return []; } });
+  const [cart,     setCart]     = useState(() => { try { return plainDashes(JSON.parse(localStorage.getItem('tc_cart')) || []); } catch { return []; } });
   const [wishlist, setWishlist] = useState(() => { try { return JSON.parse(localStorage.getItem('tc_wish')) || []; } catch { return []; } });
   const [cartOpen, setCartOpen] = useState(false);
   const [preview,  setPreview]  = useState(null);

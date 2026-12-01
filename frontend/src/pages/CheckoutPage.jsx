@@ -334,7 +334,7 @@ export default function CheckoutPage() {
                       borderRadius: 10, padding: '12px 14px', marginBottom: 18,
                       fontSize: 13, color: 'var(--dim)', lineHeight: 1.6,
                     }}>
-                      <strong style={{ color: 'var(--acc)', display: 'block', marginBottom: 4 }}>PayHere — Secure Sri Lankan Payment Gateway</strong>
+                      <strong style={{ color: 'var(--acc)', display: 'block', marginBottom: 4 }}>PayHere - Secure Sri Lankan Payment Gateway</strong>
                       Pay with Visa, Mastercard, AMEX, internet banking, or mobile payment apps (frimi, eZcash, mCash). Your card details are never stored on our server.
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
@@ -373,8 +373,8 @@ export default function CheckoutPage() {
                       borderRadius: 10, padding: '12px 14px', marginBottom: 18,
                       fontSize: 13, color: 'var(--dim)', lineHeight: 1.6,
                     }}>
-                      <strong style={{ color: '#ffb800', display: 'block', marginBottom: 4 }}>Koko — Buy Now, Pay in 3 Easy Installments</strong>
-                      Split your total into 3 equal monthly payments — no hidden fees, no interest. Available to eligible cardholders.
+                      <strong style={{ color: '#ffb800', display: 'block', marginBottom: 4 }}>Koko - Buy Now, Pay in 3 Easy Installments</strong>
+                      Split your total into 3 equal monthly payments - no hidden fees, no interest. Available to eligible cardholders.
                     </div>
                     <KokoInstallments total={total} />
                     {info && (
@@ -397,7 +397,7 @@ export default function CheckoutPage() {
                         letterSpacing: '.04em', textTransform: 'uppercase',
                       }}
                     >
-                      {paying ? 'Processing…' : `Pay with Koko — ${fmt(Math.ceil(total / 3))}/mo`}
+                      {paying ? 'Processing…' : `Pay with Koko - ${fmt(Math.ceil(total / 3))}/mo`}
                     </button>
                     <p style={{ fontSize: 11, color: 'var(--faint)', marginTop: 10, textAlign: 'center' }}>
                       Subject to Koko eligibility check · Powered by koko.lk
