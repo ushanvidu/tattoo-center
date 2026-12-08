@@ -9,7 +9,7 @@ import {
   adminFetchUsers,
   fetchBrands, adminRenameBrand,
   fetchAllQuestions, answerQuestion, deleteQuestion,
-  fetchCategories, adminUpdateCategoryMedia,
+  fetchCategories, adminUpdateCategoryMedia, plainDashes,
   uploadFile,
 } from '../../utils/api';
 import { CATEGORIES } from '../../data/data';
@@ -298,7 +298,7 @@ function ProductsPanel() {
                     </span>
                   </td>
                   <td style={tdStyle}>{fmt(p.price)}</td>
-                  <td style={tdStyle}>{p.old ? <s style={{ color:'rgba(255,255,255,.3)' }}>{fmt(p.old)}</s> : '-'}</td>
+                  <td style={tdStyle}>{p.old ? <s style={{ color:'rgba(255,255,255,.3)' }}>{fmt(p.old)}</s> : 'None'}</td>
                   <td style={tdStyle}><StatusBadge status={p.stock==='In stock'?'delivered':'pending'} /></td>
                   <td style={tdStyle}>
                     <div style={{ display:'flex', gap:4, alignItems:'center' }}>
@@ -336,7 +336,7 @@ function ProductsPanel() {
                 ))}
               </select>
             </ModalField>
-            <ModalField label="Sub-category">
+            <ModalField label="Subcategory">
               <input className="inp" style={darkInp} value={form.sub} onChange={e => setForm(f=>({...f,sub:e.target.value}))} placeholder="e.g. Stencil Printers" />
             </ModalField>
             <ModalField label="Brand">
@@ -351,7 +351,7 @@ function ProductsPanel() {
               </span>
             </ModalField>
             <ModalField label="Highlight / Tagline" colSpan>
-              <input className="inp" style={darkInp} value={form.highlight||''} onChange={e => setForm(f=>({...f,highlight:e.target.value}))} placeholder="One-line selling point shown on cards" />
+              <input className="inp" style={darkInp} value={form.highlight||''} onChange={e => setForm(f=>({...f,highlight:e.target.value}))} placeholder="Short selling point shown on cards" />
             </ModalField>
           </div>
 
@@ -366,10 +366,10 @@ function ProductsPanel() {
             </ModalField>
             <ModalField label="Stock Status">
               <select className="inp" style={darkInp} value={form.stock||'In stock'} onChange={e => setForm(f=>({...f,stock:e.target.value}))}>
-                {['In stock','Low stock','Out of stock','Pre-order'].map(s=><option key={s}>{s}</option>)}
+                {['In stock','Low stock','Out of stock','Pre-order'].map(s=><option key={s} value={s}>{plainDashes(s)}</option>)}
               </select>
             </ModalField>
-            <ModalField label="Rating (0–5)">
+            <ModalField label="Rating (0 to 5)">
               <input className="inp" style={darkInp} type="number" min="0" max="5" step="0.1" value={form.rating} onChange={e => setForm(f=>({...f,rating:e.target.value}))} />
             </ModalField>
           </div>
@@ -401,7 +401,7 @@ function ProductsPanel() {
             <div style={{ marginTop:12 }}>
               <ModalField label="Thumbnail URL override (optional)">
                 <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-                  <input className="inp" style={darkInp} value={form.thumbnail||''} onChange={e => setForm(f=>({...f,thumbnail:e.target.value}))} placeholder="Leave blank to auto-use first image" />
+                  <input className="inp" style={darkInp} value={form.thumbnail||''} onChange={e => setForm(f=>({...f,thumbnail:e.target.value}))} placeholder="Leave blank to use the first image automatically" />
                   {form.thumbnail && <ImgPreview src={form.thumbnail} size={44} />}
                 </div>
               </ModalField>
@@ -444,7 +444,7 @@ function CategoriesPanel() {
   const [err,     setErr]     = useState('');
 
   useEffect(() => {
-    fetchCategories()
+    fetchCategories({ raw: true })
       .then(setCats)
       .catch(() => setCats(CATEGORIES))
       .finally(() => setLoading(false));
@@ -461,7 +461,7 @@ function CategoriesPanel() {
     try {
       await adminUpdateCategoryMedia(editing.id, form);
       // refresh
-      const updated = await fetchCategories();
+      const updated = await fetchCategories({ raw: true });
       setCats(updated);
       setEditing(null);
     } catch (e) {
@@ -489,7 +489,7 @@ function CategoriesPanel() {
                     <div style={{ width:'100%', height:'100%', display:'grid', placeItems:'center', flexDirection:'column', gap:8 }}>
                       <span style={{ fontSize:44 }}>{CAT_ICONS[cat.id] || '📦'}</span>
                       <span style={{ fontSize:10, color:'rgba(255,255,255,.25)', fontFamily:'monospace', letterSpacing:'.1em', textTransform:'uppercase', position:'absolute', bottom:8, left:'50%', transform:'translateX(-50%)', whiteSpace:'nowrap' }}>
-                        No image yet - click Edit
+                        No image yet. Click Edit
                       </span>
                     </div>
                   )
@@ -564,7 +564,7 @@ function CategoriesPanel() {
               <textarea className="inp" style={{ ...darkInp, minHeight:70 }} value={form.description} onChange={e=>setForm(f=>({...f,description:e.target.value}))} placeholder="Brief category description shown on the landing page…" />
             </ModalField>
             <ModalField label="Banner Text (optional promo message)">
-              <input className="inp" style={darkInp} value={form.bannerText} onChange={e=>setForm(f=>({...f,bannerText:e.target.value}))} placeholder="e.g. New arrivals - Free shipping on all printers" />
+              <input className="inp" style={darkInp} value={form.bannerText} onChange={e=>setForm(f=>({...f,bannerText:e.target.value}))} placeholder="e.g. New arrivals, free shipping on all printers" />
             </ModalField>
           </div>
 
@@ -800,14 +800,14 @@ function BrandsPanel() {
       </p>
 
       <div style={{background:'rgba(56,189,248,.07)',border:'1px solid rgba(56,189,248,.2)',borderRadius:10,padding:'12px 14px',marginBottom:18,fontSize:12.5,color:'rgba(255,255,255,.6)'}}>
-        To <strong style={{color:'#fff'}}>add</strong> a brand, just type it into the Brand field when adding or editing a product - it shows up here and in the shop filter straight away.
+        To <strong style={{color:'#fff'}}>add</strong> a brand, just type it into the Brand field when adding or editing a product. It shows up here and in the shop filter straight away.
       </div>
 
       {err  && <div style={{background:'rgba(255,77,77,.1)',border:'1px solid rgba(255,77,77,.3)',color:'#ff8080',borderRadius:10,padding:'12px 14px',marginBottom:16,fontSize:13}}>{err}</div>}
       {note && <p style={{color:'#00e0c6',fontSize:12.5,margin:'0 0 14px'}}>{note}</p>}
 
       {loading ? <p style={subStyle}>Loading…</p> : brands.length === 0 ? (
-        <p style={{...subStyle,textAlign:'center',padding:'32px 0'}}>No brands yet - add a product with a brand name.</p>
+        <p style={{...subStyle,textAlign:'center',padding:'32px 0'}}>No brands yet. Add a product with a brand name.</p>
       ) : (
         <div style={{display:'flex',flexDirection:'column',gap:8}}>
           {brands.map(b => (
@@ -867,7 +867,7 @@ function CustomersPanel() {
   const copyEmails = async () => {
     const list = withEmail.map(u => u.email).join(', ');
     try { await navigator.clipboard.writeText(list); flash(`Copied ${withEmail.length} email addresses`); }
-    catch { flash('Could not copy - your browser blocked clipboard access'); }
+    catch { flash('Could not copy: your browser blocked clipboard access'); }
   };
 
   // Excel/Sheets-friendly export for mail-merge or a bulk WhatsApp tool.
@@ -901,7 +901,7 @@ function CustomersPanel() {
     <div>
       <h2 style={headStyle}>Customers</h2>
       <p style={{...subStyle,marginBottom:20}}>
-        {users.length} registered account{users.length===1?'':'s'} · use these details for offers and follow-ups
+        {users.length} registered account{users.length===1?'':'s'} · use these details for offers and follow ups
       </p>
 
       {error && (
@@ -948,7 +948,7 @@ function CustomersPanel() {
                     <div style={{color:'rgba(255,255,255,.55)',fontSize:12.5,wordBreak:'break-all'}}>{u.email}</div>
                     {u.phone && <div style={{color:'rgba(255,255,255,.4)',fontSize:12}}>{u.phone}</div>}
                     <div style={{color:'rgba(255,255,255,.3)',fontSize:11,marginTop:5}}>
-                      Joined {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '-'}
+                      Joined {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'None'}
                       {' · '}
                       {u.lastLoginAt ? `last login ${new Date(u.lastLoginAt).toLocaleDateString()}` : 'never signed in since'}
                       {u.loginCount ? ` · ${u.loginCount} login${u.loginCount===1?'':'s'}` : ''}

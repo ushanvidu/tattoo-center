@@ -53,7 +53,7 @@ export default function ProductPage() {
   const dropImg = (src) => setBadImgs(b => (b.includes(src) ? b : [...b, src]));
 
   const waMsg = SHOW_PRICES
-    ? `Hi Tattoo Center, I would like to order:\n• ${product.name} - ${fmt(product.price)}\nPlease confirm availability.`
+    ? `Hi Tattoo Center, I would like to order:\n• ${product.name}: ${fmt(product.price)}\nPlease confirm availability.`
     : `Hi Tattoo Center, I would like to order:\n• ${product.name}\nPlease share the price and confirm availability.`;
 
   return (

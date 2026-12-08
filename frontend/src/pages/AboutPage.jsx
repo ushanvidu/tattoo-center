@@ -11,10 +11,10 @@ const TEAM = [
 ];
 
 const VALUES = [
-  { icon: <Icons.shield />, title: 'Artist-Tested Quality', body: 'Every product is scratch-tested by our team of professional tattoo artists before being listed on the site.' },
+  { icon: <Icons.shield />, title: 'Artist Tested Quality', body: 'Every product is scratch tested by our team of professional tattoo artists before being listed on the site.' },
   { icon: <Icons.eye />,    title: 'See Before You Buy',   body: 'We introduced live demo bookings because we believe in full transparency. No surprises after purchase.' },
-  { icon: <Icons.truck />,  title: 'Reliable Delivery',   body: 'Island-wide delivery with tracking. International orders via DHL. Equipment arrives safely packed.' },
-  { icon: <Icons.bolt />,   title: 'Premium Partners',    body: 'We partner with leading global brands - Cheyenne, Bishop, FK Irons, Eternal - to bring you the best.' },
+  { icon: <Icons.truck />,  title: 'Reliable Delivery',   body: 'Islandwide delivery with tracking. International orders via DHL. Equipment arrives safely packed.' },
+  { icon: <Icons.bolt />,   title: 'Premium Partners',    body: 'We partner with leading global brands (Cheyenne, Bishop, FK Irons, Eternal) to bring you the best.' },
 ];
 
 export default function AboutPage() {
@@ -54,7 +54,7 @@ export default function AboutPage() {
             <div style={{ marginBottom: 26 }}>
               <h3 className="h3" style={{ fontSize: 13, letterSpacing: '.1em', textTransform: 'uppercase', color: 'var(--acc)', marginBottom: 8 }}>Mission</h3>
               <p className="lede" style={{ fontSize: 17 }}>
-                To provide high-quality tattoo equipment and supplies that empower artists with reliable, innovative, and professional solutions.
+                To provide high quality tattoo equipment and supplies that empower artists with reliable, innovative, and professional solutions.
               </p>
             </div>
 

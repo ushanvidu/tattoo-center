@@ -93,7 +93,7 @@ export default function ContactPage() {
             {/* map placeholder */}
             <Reveal>
               <div className="ph" style={{ borderRadius: 'var(--r)', aspectRatio: '16/9', border: '1px solid var(--line-2)' }}>
-                <span className="ph-label">Map - Colombo, Sri Lanka</span>
+                <span className="ph-label">Map: Colombo, Sri Lanka</span>
                 <div style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', color: 'var(--faint)' }}>
                   <div className="col ac gap8">
                     <Icons.pin style={{ width: 28, height: 28 }} />

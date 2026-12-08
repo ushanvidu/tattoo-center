@@ -33,12 +33,12 @@ export default function CategoryPage() {
   });
 
   const benefits = {
-    printers:    ['Wireless Printing', 'Smudge-proof Output', 'Fast 8-second Print', 'Portable Design'],
-    machines:    ['Professional Grade', 'Whisper-quiet Motor', 'Long Battery Life', 'Precision Control'],
-    needles:     ['Membrane Safety', 'Ultra-sharp Taper', 'Consistent Grouping', 'Sterile Packaging'],
+    printers:    ['Wireless Printing', 'Smudgeproof Output', 'Fast 8 Second Print', 'Portable Design'],
+    machines:    ['Professional Grade', 'Whisper Quiet Motor', 'Long Battery Life', 'Precision Control'],
+    needles:     ['Membrane Safety', 'Ultra Sharp Taper', 'Consistent Grouping', 'Sterile Packaging'],
     inks:        ['Vegan Formula', 'High Saturation', 'Heals True to Color', 'REACH Compliant'],
-    stencil:     ['4-Layer Carbon', 'Long Open-time', 'Crisp Transfer', 'Easy Clean-up'],
-    accessories: ['Pro Quality', 'Powder-free', 'Mixed Sizes', 'Cross-contamination Protection'],
+    stencil:     ['4 Layer Carbon', 'Long Open Time', 'Crisp Transfer', 'Easy Cleanup'],
+    accessories: ['Pro Quality', 'Powder Free', 'Mixed Sizes', 'Cross Contamination Protection'],
   };
   const bens = benefits[cat] || ['Professional Grade', 'Artist Tested', 'Fast Delivery', 'Quality Guaranteed'];
 

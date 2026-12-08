@@ -27,7 +27,7 @@ export default function BookingPage() {
   const [name,    setName]    = useState(profile?.full_name || '');
   const [phone,   setPhone]   = useState(profile?.phone || '');
   const [email,   setEmail]   = useState(user?.email || '');
-  const [product, setProduct] = useState('Any - recommend for me');
+  const [product, setProduct] = useState('Any, recommend for me');
   const [message, setMessage] = useState('');
   const [done,    setDone]    = useState(false);
   const [loading, setLoading] = useState(false);
@@ -58,7 +58,7 @@ export default function BookingPage() {
         <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
           <span className="eyebrow no-line" style={{ marginBottom: 12 }}>Trust before you buy</span>
           <h1 className="h1" style={{ marginBottom: 16 }}>See Equipment Live<br />Before You Buy</h1>
-          <p className="lede">Book a 1-on-1 live demo - WhatsApp video call or visit our studio. Free, no pressure.</p>
+          <p className="lede">Book a one on one live demo: WhatsApp video call or visit our studio. Free, no pressure.</p>
           <div className="flex gap24 wrap-flex" style={{ marginTop: 32 }}>
             {[['Monthly slots', 'Limited availability'], ['Free demo', 'No purchase required'], ['Expert guidance', 'By our artists']].map(([h, s]) => (
               <div key={h} className="col gap4">
@@ -142,7 +142,7 @@ export default function BookingPage() {
                   <div className="field" style={{ gridColumn: '1/-1' }}>
                     <label>Product of Interest</label>
                     <select className="inp" value={product} onChange={e => setProduct(e.target.value)}>
-                      <option>Any - recommend for me</option>
+                      <option>Any, recommend for me</option>
                       {PRODUCTS.filter(p => ['printers','machines','needles','inks'].includes(p.cat)).map(p => <option key={p.id}>{p.name}</option>)}
                     </select>
                   </div>

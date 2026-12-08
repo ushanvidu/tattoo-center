@@ -50,7 +50,7 @@ export default function SignupPopupModal() {
             <span className="eyebrow no-line" style={{ justifyContent: 'center', marginBottom: 10 }}>New here?</span>
             <h3 className="h2" style={{ fontSize: 26, marginBottom: 12 }}>Get 10% Off Your First Order</h3>
             <p className="text-dim" style={{ fontSize: 14, lineHeight: 1.6, marginBottom: 28 }}>
-              Sign up in seconds and we'll apply a one-time 10% discount automatically at checkout.
+              Sign up in seconds and we'll apply a one time 10% discount automatically at checkout.
             </p>
             <button className="btn btn-acc btn-lg btn-block" onClick={goSignUp}>
               <Icons.user /> Sign Up &amp; Claim 10% Off

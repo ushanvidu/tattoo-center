@@ -73,7 +73,7 @@ export default function Footer() {
           <span className="mono text-dim" style={{ fontSize: 12 }}>© 2026 Tattoo Center · Professional Equipment</span>
           <div className="flex gap16 wrap-flex">
             <span className="chip" style={{ whiteSpace: 'nowrap' }}><Icons.shield /> PayHere&nbsp;·&nbsp;Koko</span>
-            <span className="chip" style={{ whiteSpace: 'nowrap' }}><Icons.truck /> Island-wide delivery</span>
+            <span className="chip" style={{ whiteSpace: 'nowrap' }}><Icons.truck /> Islandwide delivery</span>
           </div>
         </div>
       </div>

@@ -102,7 +102,7 @@ export default function ShopPage() {
         <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
           <span className="eyebrow">The store</span>
           <h1 className="h1" style={{ margin: '14px 0 14px', maxWidth: '18ch' }}>Professional Tattoo Equipment for Modern Artists</h1>
-          <p className="lede">Stencil printers, tattoo machines, needles, inks, stencil papers and transfer cream - tested by professionals.</p>
+          <p className="lede">Stencil printers, tattoo machines, needles, inks, stencil papers and transfer cream, tested by professionals.</p>
         </div>
       </section>
 

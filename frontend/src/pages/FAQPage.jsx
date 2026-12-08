@@ -93,7 +93,7 @@ export default function FAQPage() {
         <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
           <span className="eyebrow no-line" style={{ marginBottom: 14 }}>Community Q&amp;A</span>
           <h1 className="h1" style={{ marginBottom: 16 }}>Ask Us Anything</h1>
-          <p className="lede">Got a question about equipment, stencils, or orders? Ask below - we answer every question personally.</p>
+          <p className="lede">Got a question about equipment, stencils, or orders? Ask below. We answer every question personally.</p>
         </div>
       </div>
 
@@ -142,7 +142,7 @@ export default function FAQPage() {
                       <Icons.check style={{ width: 28, height: 28 }} />
                     </div>
                     <h3 className="h3" style={{ fontSize: 18 }}>Question Received!</h3>
-                    <p className="text-dim" style={{ fontSize: 13.5 }}>We'll answer your question and publish it here. Check back soon - or watch your email if you added one.</p>
+                    <p className="text-dim" style={{ fontSize: 13.5 }}>We'll answer your question and publish it here. Check back soon, or watch your email if you added one.</p>
                     <button className="btn btn-ghost btn-sm" onClick={() => setSubmitted(false)}>Ask Another</button>
                   </div>
                 ) : (

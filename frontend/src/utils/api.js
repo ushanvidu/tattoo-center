@@ -115,19 +115,29 @@ export async function uploadFile(file) {
 
 // ─── Public ──────────────────────────────────────────────────────────────────
 
-// The shop uses plain hyphens everywhere. Catalogue text is typed in the admin
-// panel and may contain em dashes, so swap them when it is loaded for display.
-// Left alone: ids and links, embedded images, and `brand` (the shop filter and
-// the admin rename tool match brand names exactly).
-const EM_DASH = /\u2014/g;
+// The shop shows no dashes in its text. Catalogue text is typed in the admin
+// panel, so clean it when it is loaded for display. The database is not changed.
+// Left alone: ids and links, embedded images, web and email addresses, codes
+// such as MHT-500 or USB-C, and `brand` (the shop filter and the admin rename
+// tool match brand names exactly).
 const RAW_FIELDS = new Set(['_id', 'id', 'brand', 'thumbnail', 'images', 'imageUrl', 'videoUrl', 'link']);
+const ADDRESS = /(\S*(?::\/\/|www\.|@)\S*)/;
+
+function cleanText(text) {
+  return text.split(ADDRESS).map((part, i) => (i % 2 ? part : part
+    .replace(/(\d)\u2013(?=\d)/g, '$1 to ')                          // 5\u201312V
+    .replace(/([,.:;!?])[ \t]+[-\u2013\u2014][ \t]+/g, '$1 ')             // already punctuated
+    .replace(/(\S)(?:[ \t]+[-\u2013\u2014][ \t]+|\u2014)(?=\S)/g, '$1, ')   // sentence dash
+    .replace(/(?<=[A-Za-z]{2})-(?=[A-Za-z]{2})/g, ' ')                // long-lasting
+  )).join('');
+}
 
 export function plainDashes(value) {
-  if (typeof value === 'string') return value.replace(EM_DASH, '-');
+  if (typeof value === 'string') return cleanText(value);
   if (Array.isArray(value)) return value.map(plainDashes);
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([k, v]) =>
-      RAW_FIELDS.has(k) ? [k, v] : [k.replace(EM_DASH, '-'), plainDashes(v)]));
+      RAW_FIELDS.has(k) ? [k, v] : [cleanText(k), plainDashes(v)]));
   }
   return value;
 }
@@ -152,10 +162,11 @@ export async function fetchProduct(id) {
   }
 }
 
-export async function fetchCategories() {
+// `raw` is for the admin editor, so saving doesn't write cleaned text back.
+export async function fetchCategories({ raw = false } = {}) {
   try {
     const { data } = await http.get('/categories');
-    return plainDashes(data);
+    return raw ? data : plainDashes(data);
   } catch {
     return CATEGORIES;
   }

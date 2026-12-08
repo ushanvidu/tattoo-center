@@ -231,7 +231,7 @@ export default function AccountPage() {
                 <Link to="/shop" className="btn btn-ghost">Browse Products</Link>
               </div>
             ) : (
-              <p className="text-dim">{s.wishlist.length} saved items - visit the <Link to="/shop" style={{ color: 'var(--acc)' }}>shop</Link> to manage them.</p>
+              <p className="text-dim">{s.wishlist.length} saved items. Visit the <Link to="/shop" style={{ color: 'var(--acc)' }}>shop</Link> to manage them.</p>
             )}
           </div>
         )}

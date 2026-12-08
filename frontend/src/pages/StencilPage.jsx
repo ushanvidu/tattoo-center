@@ -289,7 +289,7 @@ export function StencilTool({ compact = false }) {
         >
           <div className="ring"><Icons.upload /></div>
           <div style={{ fontFamily: 'var(--f-disp)', fontWeight: 600, textTransform: 'uppercase', fontSize: 15 }}>Drop your design</div>
-          <div className="text-dim" style={{ fontSize: 12, marginTop: 4 }}>PNG · JPG · SVG - or click to browse</div>
+          <div className="text-dim" style={{ fontSize: 12, marginTop: 4 }}>PNG · JPG · SVG, or click to browse</div>
           <input ref={fileRef} type="file" accept="image/*" hidden onChange={e => onFile(e.target.files[0])} />
         </div>
 
@@ -331,7 +331,7 @@ export function StencilTool({ compact = false }) {
         </div>
         <div className="sten-panel">
           <div className="flex jb ac wrap-flex gap12" style={{ marginBottom: 14 }}>
-            <span className="eyebrow no-line">On-body placement preview</span>
+            <span className="eyebrow no-line">On body placement preview</span>
             <div className="body-tabs">
               {['arm','forearm','back','leg'].map(b => (
                 <button key={b} className={`chip ${place === b ? 'chip-acc' : ''}`} style={{ cursor: 'pointer', textTransform: 'capitalize' }} onClick={() => setPlace(b)}>{b}</button>
@@ -359,9 +359,9 @@ export function StencilSection({ compact = false }) {
     <section className="section" id="stencil" style={{ position: 'relative' }}>
       <div className="wrap">
         <Reveal className="section-head" style={{ alignItems: 'center', textAlign: 'center' }}>
-          <span className="eyebrow">Signature Tool · Live in-browser</span>
+          <span className="eyebrow">Signature Tool · Live in your browser</span>
           <h2 className="h1">Preview Your Stencil<br />Before You Print</h2>
-          <p className="lede" style={{ marginInline: 'auto' }}>Upload any tattoo design and watch it convert to a print-ready stencil in real time - adjust darkness, line weight and mirror, then preview it placed on the body.</p>
+          <p className="lede" style={{ marginInline: 'auto' }}>Upload any tattoo design and watch it convert to a print ready stencil in real time. Adjust darkness, line weight and mirror, then preview it placed on the body.</p>
         </Reveal>
         <Reveal>
           <StencilTool compact={compact} />
@@ -381,7 +381,7 @@ export default function StencilPage() {
           <div className="card card-pad grain" style={{ position: 'relative', textAlign: 'center', padding: 'clamp(34px,5vw,60px)', background: 'radial-gradient(80% 130% at 50% 0%, rgba(0,224,198,.10), var(--card) 60%)' }}>
             <span className="eyebrow no-line" style={{ justifyContent: 'center' }}>Ready to print?</span>
             <h2 className="h1" style={{ margin: '14px 0 14px' }}>Print This Stencil on a Pro Printer</h2>
-            <p className="lede" style={{ marginInline: 'auto' }}>Wireless thermal printers that turn your preview into a crisp, smudge-proof transfer in seconds.</p>
+            <p className="lede" style={{ marginInline: 'auto' }}>Wireless thermal printers that turn your preview into a crisp, smudgeproof transfer in seconds.</p>
             <div className="flex gap12 jc wrap-flex" style={{ marginTop: 24 }}>
               <Link to="/shop/printers" className="btn btn-acc btn-lg"><Icons.printer /> Shop Stencil Printers</Link>
               <button className="btn btn-ghost btn-lg" onClick={() => s.openBooking()}><Icons.cal /> Book a Live Demo</button>

@@ -14,7 +14,7 @@ export default function BookingModal() {
   const [time,   setTime]   = useState('');
   const [name,   setName]   = useState('');
   const [phone,  setPhone]  = useState('');
-  const [product,setProduct]= useState('Any - recommend for me');
+  const [product,setProduct]= useState('Any, recommend for me');
 
   useEffect(() => { if (open) setDone(false); }, [open]);
 
@@ -105,7 +105,7 @@ export default function BookingModal() {
               <div className="field" style={{ marginBottom: 14 }}>
                 <label>Product of interest</label>
                 <select className="inp" value={product} onChange={e => setProduct(e.target.value)}>
-                  <option>Any - recommend for me</option>
+                  <option>Any, recommend for me</option>
                   {PRODUCTS.filter(p => ['printers','machines','needles','inks'].includes(p.cat)).map(p => (
                     <option key={p.id}>{p.name}</option>
                   ))}
