@@ -1100,7 +1100,6 @@ function Modal({ title, onClose, children, wide }) {
 function SectionHead({ children }) {
   return (
     <div style={{ fontSize:10.5, letterSpacing:'.14em', textTransform:'uppercase', color:'rgba(0,224,198,.7)', fontFamily:'monospace', marginBottom:10, paddingBottom:6, borderBottom:'1px solid rgba(0,224,198,.15)', display:'flex', alignItems:'center', gap:8 }}>
-      <span style={{ width:20, height:1, background:'rgba(0,224,198,.4)', display:'inline-block' }} />
       {children}
     </div>
   );
